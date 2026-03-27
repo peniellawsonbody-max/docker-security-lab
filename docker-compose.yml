@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  vuln:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vuln-docker-sock:1.0
+    container_name: vuln
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
